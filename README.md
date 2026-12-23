@@ -31,7 +31,7 @@ The seed command inserts four example items into an empty database and leaves ex
 
 SQLite keeps persistence simple and portable for a single-user local app. Compared with `localStorage`, it supports structured queries and data that survives browser storage clearing; unlike a hosted database, it requires no network service. The UI is served by the same app, and records stay in the local `notes.db` file.
 
-## CV-ready highlights
+## Highlights
 
 - Built a full-stack notes and bookmarks manager with a typed FastAPI API and persistent SQLite storage.
 - Implemented searchable, filterable CRUD workflows with parameterized SQL, tag matching, URL validation, and structured API errors.
