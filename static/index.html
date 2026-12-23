@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Fieldnotes — Notes & Bookmarks</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Fieldnotes home">
+          <span class="brand-mark" aria-hidden="true">f.</span>
+          <span>fieldnotes<span class="brand-period">.</span></span>
+        </a>
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="primary-nav" aria-label="Content filters">
+          <button class="nav-link active" data-type-filter="" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">▦</span><span>Everything</span>
+            <span class="nav-count" id="all-count">0</span>
+          </button>
+          <button class="nav-link" data-type-filter="note">
+            <span class="nav-icon note-icon" aria-hidden="true">▤</span><span>Notes</span>
+            <span class="nav-count" id="note-count">0</span>
+          </button>
+          <button class="nav-link" data-type-filter="bookmark">
+            <span class="nav-icon bookmark-icon" aria-hidden="true">↗</span><span>Bookmarks</span>
+            <span class="nav-count" id="bookmark-count">0</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="storage-dot" aria-hidden="true"></span>
+          <span>Saved privately on this device</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumbs">YOUR LIBRARY <span>/</span> <strong id="current-section">EVERYTHING</strong></div>
+          <div class="topbar-right">
+            <span class="local-badge"><span aria-hidden="true">●</span> LOCAL FIRST</span>
+            <span class="avatar" aria-label="Your workspace">Y</span>
+          </div>
+        </header>
+
+        <section class="page-intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">A LITTLE SPACE FOR BIG IDEAS</p>
+            <h1 id="page-title">Your library<span class="heading-dot">.</span></h1>
+            <p class="intro-copy">A home for the things you want to remember.</p>
+          </div>
+          <div class="date-stamp" id="today-label"></div>
+        </section>
+
+        <section class="composer card-panel" aria-labelledby="composer-title">
+          <div class="composer-heading">
+            <div class="composer-symbol" aria-hidden="true">＋</div>
+            <div><h2 id="composer-title">Capture a thought</h2><p>Save something worth coming back to.</p></div>
+          </div>
+          <form id="create-form" class="entry-form">
+            <div class="form-row">
+              <label class="sr-only" for="create-type">Content type</label>
+              <select id="create-type" name="type">
+                <option value="note">✎ &nbsp; Note</option>
+                <option value="bookmark">↗ &nbsp; Bookmark</option>
+              </select>
+              <label class="sr-only" for="create-title">Title</label>
+              <input id="create-title" name="title" placeholder="Give it a title..." maxlength="200" required>
+            </div>
+            <div id="create-note-fields">
+              <label class="sr-only" for="create-body">Note text</label>
+              <textarea id="create-body" name="body" rows="2" placeholder="Write a quick note..."></textarea>
+            </div>
+            <div id="create-bookmark-fields" class="hidden">
+              <label class="sr-only" for="create-url">Bookmark URL</label>
+              <input id="create-url" name="url" type="url" placeholder="https://example.com">
+              <label class="sr-only" for="create-description">Description</label>
+              <textarea id="create-description" name="description" rows="2" placeholder="What makes this worth saving?"></textarea>
+            </div>
+            <div class="form-footer">
+              <div class="tag-input-wrap">
+                <span aria-hidden="true">#</span>
+                <label class="sr-only" for="create-tags">Tags</label>
+                <input id="create-tags" name="tags" placeholder="Add tags, separated by commas">
+              </div>
+              <div class="form-actions">
+                <span class="shortcut-hint">⌘ / Ctrl + Enter</span>
+                <button class="button button-primary" type="submit">Add to library <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="library-section" aria-labelledby="library-title">
+          <div class="library-heading">
+            <div><p class="eyebrow">KEEP IT CLOSE</p><h2 id="library-title">Your collection</h2></div>
+            <span class="result-count" id="result-count">0 items</span>
+          </div>
+          <div class="toolbar">
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <span class="sr-only">Search your library</span>
+              <input id="search-input" type="search" placeholder="Search your library..." autocomplete="off">
+              <kbd>/</kbd>
+            </label>
+            <label class="tag-filter">
+              <span class="sr-only">Filter by tag</span>
+              <span aria-hidden="true">#</span>
+              <select id="tag-filter"><option value="">All tags</option></select>
+            </label>
+          </div>
+          <div id="item-grid" class="item-grid" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-illustration" aria-hidden="true">✳</div>
+            <h3 id="empty-title">A fresh page.</h3>
+            <p id="empty-copy">Your library is ready when you are. Add a note or save a link above.</p>
+          </div>
+        </section>
+        <footer class="page-footer"><span>MADE FOR YOUR MIND, NOT YOUR FEED</span><span>FIELDNOTES &nbsp;·&nbsp; 01</span></footer>
+      </main>
+    </div>
+
+    <dialog id="edit-dialog" class="edit-dialog">
+      <form id="edit-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">MAKE IT YOURS</p><h2>Edit item</h2></div>
+          <button class="icon-button" type="button" id="close-dialog" aria-label="Close dialog">×</button>
+        </div>
+        <input type="hidden" name="id">
+        <input type="hidden" name="type">
+        <label for="edit-title">Title</label>
+        <input id="edit-title" name="title" maxlength="200" required>
+        <div id="edit-note-fields">
+          <label for="edit-body">Note</label>
+          <textarea id="edit-body" name="body" rows="5"></textarea>
+        </div>
+        <div id="edit-bookmark-fields" class="hidden">
+          <label for="edit-url">URL</label>
+          <input id="edit-url" name="url" type="url">
+          <label for="edit-description">Description</label>
+          <textarea id="edit-description" name="description" rows="3"></textarea>
+        </div>
+        <label for="edit-tags">Tags <span class="label-hint">comma separated</span></label>
+        <input id="edit-tags" name="tags">
+        <div class="dialog-footer">
+          <button class="button button-danger" type="button" id="delete-item">Delete</button>
+          <div><button class="button button-quiet" type="button" id="cancel-edit">Cancel</button><button class="button button-primary" type="submit">Save changes</button></div>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
